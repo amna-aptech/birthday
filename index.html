@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ultimate Birthday Celebration</title>
+
+<style>
+/* ---------------- GENERAL ---------------- */
+body {
+    margin: 0;
+    overflow: hidden;
+    background: linear-gradient(#ffdde1, #ee9ca7);
+    font-family: 'Comic Sans MS', sans-serif;
+    text-align: center;
+}
+
+/* ---------------- TITLE ---------------- */
+h1 {
+    margin-top: 30px;
+    font-size: 55px;
+    color: #fff;
+    text-shadow: 3px 3px 6px #ff2d7a;
+    animation: float 3s ease-in-out infinite alternate;
+}
+@keyframes float {
+    from { transform: translateY(0); }
+    to { transform: translateY(-20px); }
+}
+
+/* ---------------- BALLOONS ---------------- */
+.balloon {
+    position: absolute;
+    width: 90px;
+    height: 110px;
+    background: radial-gradient(circle at 50% 30%, #fff, transparent), red;
+    border-radius: 50%;
+    bottom: -150px;
+    animation: rise 7s ease-in infinite;
+}
+@keyframes rise {
+    0%   { transform: translateY(0); opacity: 0; }
+    20%  { opacity: 1; }
+    100% { transform: translateY(-120vh); opacity: 0; }
+}
+
+/* ---------------- CONFETTI ---------------- */
+.confetti {
+    position: absolute;
+    width: 8px;
+    height: 14px;
+    background: yellow;
+    border-radius: 3px;
+    animation: fall 3.5s linear infinite;
+}
+@keyframes fall {
+    0% { transform: translateY(-100px) rotate(0deg); }
+    100% { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* ---------------- FIREWORKS ---------------- */
+.firework {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: explode 1s ease-out forwards;
+}
+@keyframes explode {
+    0% { width: 0; height: 0; opacity: 1; }
+    100% { width: 150px; height: 150px; opacity: 0; }
+}
+
+/* ---------------- CAKE ---------------- */
+.cake {
+    width: 270px;
+    margin: 140px auto 0;
+    position: relative;
+    animation: floatcake 4s ease-in-out infinite alternate;
+}
+@keyframes floatcake {
+    from { transform: translateY(0); }
+    to { transform: translateY(-12px); }
+}
+
+.layer {
+    height: 70px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+    position: relative;
+}
+.layer1 { background: #ffc2d1; box-shadow: 0 7px #e7a5b7; }
+.layer2 { background: #ff9ebd; box-shadow: 0 7px #e288a0; }
+.layer3 { background: #ff85a1; box-shadow: 0 7px #c56b84; }
+
+.icing {
+    position: absolute;
+    top: -8px;
+    width: 100%;
+    height: 30px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 5px 10px rgba(255,255,255,0.4);
+}
+
+/* ---------------- CANDLES ---------------- */
+.candles {
+    position: absolute;
+    top: -60px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+}
+
+.candle {
+    width: 18px;
+    height: 50px;
+    background: repeating-linear-gradient(
+        to bottom,
+        white 0px,
+        white 10px,
+        #ff4d79 10px,
+        #ff4d79 20px
+    );
+    border-radius: 4px;
+    position: relative;
+}
+
+.flame {
+    width: 20px;
+    height: 25px;
+    background: radial-gradient(circle, gold, orange, red);
+    border-radius: 50%;
+    position: absolute;
+    top: -28px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: flicker 0.15s infinite alternate;
+    box-shadow: 0 0 20px yellow;
+}
+@keyframes flicker {
+    from { transform: translateX(-50%) scale(1); }
+    to   { transform: translateX(-50%) scale(1.3); }
+}
+
+/* ---------------- BUTTON ---------------- */
+button {
+    margin-top: 25px;
+    padding: 13px 28px;
+    font-size: 22px;
+    background: #ff2d7a;
+    color: white;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 5px #d21c5d;
+    transition: 0.3s;
+}
+button:hover {
+    transform: scale(1.15);
+    background: #ff1a66;
+}
+
+/* ---------------- MESSAGE ---------------- */
+#message {
+    margin-top: 20px;
+    color: #fff;
+    font-size: 35px;
+    text-shadow: 3px 3px 5px #d4145a;
+    opacity: 0;
+    transition: 1.5s;
+}
+</style>
+</head>
+<body>
+
+<h1>🎉 Happy Birthday <span id="name">Friend</span> 🎂</h1>
+
+<!-- MUSIC -->
+<audio id="music" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_552ac10927.mp3?filename=happy-birthday-to-you-piano-113443.mp3"></audio>
+
+<!-- BALLOONS -->
+<div class="balloon" style="left: 5%; background:#ff4d6d;"></div>
+<div class="balloon" style="left: 35%; background:#6ddcff; animation-delay:1s;"></div>
+<div class="balloon" style="left: 65%; background:#7dffa0; animation-delay:2s;"></div>
+
+<!-- CONFETTI -->
+<script>
+for(let i=0; i<60; i++){
+    let c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random()*100+"%";
+    c.style.animationDelay = Math.random()*3+"s";
+    c.style.background = ["#ff4d6d","#fcd34d","#4ade80","#60a5fa"][Math.floor(Math.random()*4)];
+    document.body.appendChild(c);
+}
+</script>
+
+<!-- CAKE -->
+<div class="cake">
+    <div class="candles">
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+    </div>
+
+    <div class="layer layer1"><div class="icing"></div></div>
+    <div class="layer layer2"><div class="icing"></div></div>
+    <div class="layer layer3"><div class="icing"></div></div>
+</div>
+
+<button onclick="blowCandles()">Blow Candles 🎤</button>
+
+<div id="message">✨  Happy birthday dear SiSo! ✨</div>
+
+<script>
+/* ---------------- BLOW OUT ---------------- */
+function blowCandles(){
+    document.querySelectorAll(".flame").forEach(f => f.style.display = "none");
+
+    // message
+    document.getElementById("message").style.opacity = 1;
+
+    // fireworks blast
+    for(let i=0; i<5; i++){
+        let fw = document.createElement("div");
+        fw.className = "firework";
+        fw.style.left = Math.random()*80+10 + "%";
+        fw.style.top = Math.random()*40+10 + "%";
+        fw.style.background = ["red","yellow","cyan","magenta"][Math.floor(Math.random()*4)];
+        document.body.appendChild(fw);
+        setTimeout(()=>fw.remove(), 1200);
+    }
+
+    // play music
+    document.getElementById("music").play();
+}
+
+/* ---------------- MICROPHONE BLOW ---------------- */
+if(navigator.mediaDevices){
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(stream=>{
+        const audioContext = new AudioContext();
+        const mic = audioContext.createMediaStreamSource(stream);
+        const analyser = audioContext.createAnalyser();
+        mic.connect(analyser);
+        const data = new Uint8Array(analyser.frequencyBinCount);
+
+        function detect(){
+            analyser.getByteFrequencyData(data);
+            let volume = data.reduce((a,b)=>a+b)/data.length;
+            if(volume > 70){  // blowing sound detected
+                blowCandles();
+            }
+            requestAnimationFrame(detect);
+        }
+        detect();
+    });
+}
+</script>
+
+</body>
+</html>
